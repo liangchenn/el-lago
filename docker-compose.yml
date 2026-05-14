@@ -1,0 +1,41 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: learning
+      POSTGRES_PASSWORD: learning
+      POSTGRES_DB: learning
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./sql/postgres/schema_orders.sql:/docker-entrypoint-initdb.d/00_schema_orders.sql:ro
+
+  mongodb:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  trino:
+    image: trinodb/trino:latest
+    profiles: ["trino"]
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./docker/trino:/etc/trino:ro
+    # This lightweight service is for SQL syntax exploration.
+    # A production-like lakehouse also needs object storage, Hive metastore,
+    # catalogs, security, and resource management.
+
+  hive-metastore:
+    image: busybox:latest
+    profiles: ["hive-placeholder"]
+    command: ["sh", "-c", "echo 'Hive metastore placeholder: configure a real metastore for full labs.' && sleep 3600"]
+    # Full Hive metastore setup is intentionally omitted because it requires
+    # extra database, warehouse storage, and catalog configuration.
+
+volumes:
+  postgres_data:
+  mongo_data:

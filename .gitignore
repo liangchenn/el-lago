@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+data/sample_csv/
+data/sample_parquet/
+*.duckdb
+*.db
+.env
+dist/
+build/
+task.md
